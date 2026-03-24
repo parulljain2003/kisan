@@ -1,65 +1,137 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { products, getProductsByCategory, categories } from "@/app/data/products";
+import ProductCard from "@/app/components/ProductCard";
+import CategoryFilter from "@/app/components/CategoryFilter";
+
+export default function HomePage() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const filteredProducts = getProductsByCategory(selectedCategory);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      {/* Hero Banner */}
+      <section className="hero">
+        <div className="hero-content">
+          <h1>
+            Nourish the Soil.<br />
+            <span>Harvest More.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Top-grade fertilizers, certified seeds, and essential crop care
+            supplies — all in one place, delivered to your doorstep.
           </p>
+          <a href="#products" className="hero-cta">
+            Browse Products
+          </a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <div className="hero-decoration">
+          <svg viewBox="0 0 200 200" width="300" height="300">
+            <circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.08)" />
+            <circle cx="100" cy="100" r="60" fill="rgba(255,255,255,0.05)" />
+            <path
+              d="M100 30 Q130 70 100 100 Q70 70 100 30Z"
+              fill="rgba(255,255,255,0.15)"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <path
+              d="M100 100 Q130 130 100 170 Q70 130 100 100Z"
+              fill="rgba(255,255,255,0.1)"
+            />
+          </svg>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="stats-bar">
+        <div className="stat-item">
+          <strong>500+</strong>
+          <span>Products</span>
+        </div>
+        <div className="stat-item">
+          <strong>10K+</strong>
+          <span>Growers Served</span>
+        </div>
+        <div className="stat-item">
+          <strong>50+</strong>
+          <span>Brands</span>
+        </div>
+        <div className="stat-item">
+          <strong>Free</strong>
+          <span>Delivery*</span>
+        </div>
+      </section>
+
+      {/* Products Section */}
+      <section id="products" className="products-section">
+        <div className="section-header">
+          <h2>Our Products</h2>
+          <p>Explore our handpicked range of crop and garden supplies</p>
+        </div>
+
+        <CategoryFilter
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+        />
+
+        <div className="products-grid">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+
+        {filteredProducts.length === 0 && (
+          <p className="no-products">No products found in this category.</p>
+        )}
+      </section>
+
+      {/* Info Section */}
+      <section className="info-section">
+        <h2>Why Shop with MAG Agrofert?</h2>
+        <div className="info-grid">
+          <div className="info-card">
+            <div className="info-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Genuine Products</h3>
+            <p>Every item is 100% authentic, sourced straight from verified manufacturers.</p>
+          </div>
+          <div className="info-card">
+            <div className="info-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>Reliable nationwide shipping with free delivery on orders above ₹999.</p>
+          </div>
+          <div className="info-card">
+            <div className="info-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M14 9V5a3 3 0 00-6 0v4" />
+                <rect x="2" y="9" width="20" height="13" rx="2" />
+                <circle cx="12" cy="16" r="1" />
+              </svg>
+            </div>
+            <h3>Best Prices</h3>
+            <p>Unbeatable prices with regular deals and bulk-buy discounts on every order.</p>
+          </div>
+          <div className="info-card">
+            <div className="info-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+              </svg>
+            </div>
+            <h3>Expert Support</h3>
+            <p>Get personalized guidance from our team of experienced agronomists.</p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
